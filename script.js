@@ -106,6 +106,7 @@ const UIHandler = (function () {
     let bookContainer;
     let addButton;
     let closeButton;
+    let errorBox;
     
     const DOMHandler = () => {
         dialog = document.querySelector('dialog');
@@ -113,18 +114,43 @@ const UIHandler = (function () {
         bookContainer = document.querySelector('.book-card-container');
         addButton = document.querySelector('.add-book-button');
         closeButton = dialog.querySelector('.close-dialog-button');
-
+        errorBox = form.querySelector('.error');
     };
 
-    const bookAdderHandler = () => {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
+    const bookAdderHandler = (e) => {
+        // form.addEventListener('submit', (e) => {
             LibraryHandler.addBooktoLibrary(form);
             LibraryHandler.displayLibrary(bookContainer);
             form.reset();
             dialog.close();
-        });
+        // });
     };
+
+    const validationHandler = () => {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            titleInput = document.getElementById('title');
+            authorInput = document.getElementById('author');
+            pagesInput = document.getElementById('pages');
+            if(!titleInput.checkValidity()){
+                errorBox.innerHTML = `${titleInput.validationMessage} for title`;
+                return;
+            }
+            else if(!authorInput.checkValidity()){
+                errorBox.textContent = `${authorInput.validationMessage} for author`;
+                return;
+            }
+            else if(!pagesInput.checkValidity()){
+                errorBox.textContent = `${pagesInput.validationMessage} for pages`;
+                return;
+            }
+            else{
+                errorBox.textContent = '';
+                bookAdderHandler(e);
+            }
+        });
+            
+    }
 
     const dialogToggleHandler = () => {
         addButton.addEventListener('click', () => {
@@ -171,7 +197,7 @@ const UIHandler = (function () {
         DOMHandler();
         displayInitialBooks();
         dialogToggleHandler();
-        bookAdderHandler();
+        validationHandler();
         bookContainerHandler();
     }
 

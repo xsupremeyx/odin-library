@@ -109,6 +109,24 @@ body{
     width: 100%;
 }
 
+.error{
+    color: var(--tertiary-color);
+    font-size: 0.9rem;
+    height: 1.2em;
+}
+
+.add-book-form input:invalid,
+.add-book-form select:invalid {
+    border-color: var(--tertiary-color);
+    background-color: #ffe6e6;
+}
+
+.add-book-form input:valid,
+.add-book-form select:valid {
+    border-color: var(--primary-color);
+    background-color: #eaffea;
+}
+
 .add-book-form label{
     font-weight: bold;
 }
